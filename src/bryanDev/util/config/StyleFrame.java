@@ -1,0 +1,42 @@
+package bryanDev.util.config;
+
+import javax.swing.*;
+import java.awt.*;
+import java.net.URL;
+
+public class StyleFrame {
+
+    public void configureFrame(JFrame frame, String title, String iconPath) {
+        if (frame == null || title == null || title.trim().isEmpty()) {
+            throw new IllegalArgumentException("El JFrame o el título no pueden ser nulos o vacíos.");
+        }
+
+        frame.setLocationRelativeTo(null);
+        frame.setTitle(title);
+        frame.setResizable(false);
+
+        if (iconPath != null && !iconPath.trim().isEmpty()) {
+            try {
+                Image iconImage = null;
+
+                if (iconPath.startsWith("http://") || iconPath.startsWith("https://")) {
+                    iconImage = Toolkit.getDefaultToolkit().createImage(new URL(iconPath));
+                } else {
+                    URL resourceUrl = ClassLoader.getSystemResource(iconPath);
+                    if (resourceUrl != null) {
+                        iconImage = Toolkit.getDefaultToolkit().getImage(resourceUrl);
+                    } else {
+                        System.err.println("No se pudo encontrar el icono en la ruta interna: " + iconPath);
+                    }
+                }
+
+                if (iconImage != null) {
+                    frame.setIconImage(iconImage);
+                }
+            } catch (Exception e) {
+                System.err.println("Error cargando icono: " + e.getMessage());
+            }
+        }
+    }
+
+}
